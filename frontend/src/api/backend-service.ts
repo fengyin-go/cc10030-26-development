@@ -29,11 +29,32 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  remark?: string,
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, remark }),
   })
+  return await response.json()
+}
+
+export type OverlapTariff = EntryRow
+
+export type OverlapResult = {
+  ok: boolean
+  message: string
+  port: string
+  supply_day: string
+  overlap: boolean
+  items: OverlapTariff[]
+  groups: number[][]
+}
+
+/** 按实际补给日检索同港重叠费率凭据（费率核算专用办理入口）。 */
+export async function queryOverlapTariffs(port: string, supplyDay: string): Promise<OverlapResult> {
+  const query = new URLSearchParams({ port, supply_day: supplyDay }).toString()
+  const response = await request(`/api/tariff/overlap?${query}`)
+  if (!response.ok) throw new Error('同港重叠费率查询失败')
   return await response.json()
 }
 

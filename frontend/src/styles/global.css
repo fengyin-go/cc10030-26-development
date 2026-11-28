@@ -70,3 +70,26 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+/* 同港重叠费率查询面板 */
+.overlap-panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.overlap-head h3 { margin: 0 0 4px; font-size: 15px; }
+.overlap-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 10px 0; }
+.overlap-message { font-size: 13px; color: #0f766e; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+.overlap-message.warn { color: #b45309; background: #fffbeb; border-color: #fcd34d; }
+.overlap-table { margin: 8px 0; }
+.overlap-note { color: var(--muted); font-size: 12px; max-width: 260px; }
+.overlap-rules { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.source-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.source-badge.source-contract { background: #e0e7ff; color: #3730a3; }
+.source-badge.source-spot { background: #dcfce7; color: #166534; }
+.source-badge.source-any { background: #f1f5f9; color: #475569; }
+/* 状态徽章与应付结果 */
+.status-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.status-badge.status-done { background: #dcfce7; color: #166534; }
+.status-badge.status-wait { background: #fef3c7; color: #92400e; }
+.status-badge.status-draft { background: #f1f5f9; color: #475569; }
+.payable-cell { min-width: 240px; max-width: 320px; }
+.payable-result { display: block; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.6; color: #1e40af; }
+.muted-text { color: var(--muted); font-size: 12px; }
+.ok-text { color: #0f766e; }
